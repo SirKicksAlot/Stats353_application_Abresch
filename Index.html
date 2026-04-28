@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stat 353 – Chapters 6–14 MCQ Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      max-width: 900px;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    .question-block {
+      border: 1px solid #ddd;
+      padding: 10px 15px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+    }
+    .question-text {
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .options {
+      margin-left: 15px;
+    }
+    .options label {
+      display: block;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 5px;
+      font-size: 0.9rem;
+    }
+    .correct {
+      color: green;
+    }
+    .incorrect {
+      color: red;
+    }
+    #score {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+    button {
+      padding: 6px 12px;
+      margin: 10px 5px 0 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Stat 353 – Chapters 6–14 Multiple Choice Quiz</h1>
+<p>Chapters covered: Sampling Distributions, Estimation, Confidence Intervals, Hypothesis Testing, Two-Sample Inference, Chi-Square, Regression, and ANOVA.</p>
+
+<div id="quiz"></div>
+
+<button onclick="gradeQuiz()">Check Answers</button>
+<button onclick="resetQuiz()">Reset</button>
+
+<div id="score"></div>
+
+<script>
+  const questions = [
+    // Chapter 6 – Sampling Distributions
+    {
+      chapter: 6,
+      text: "1. The mean of the sampling distribution of the sample mean is:",
+      options: [
+        "Always equal to 0",
+        "Always equal to the population mean μ",
+        "Always equal to the sample mean x̄",
+        "Equal to σ/√n"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 6,
+      text: "2. The standard error of the sample mean is:",
+      options: [
+        "σ",
+        "σ²",
+        "σ/√n",
+        "√n/σ"
+      ],
+      correctIndex: 2
+    },
+    {
+      chapter: 6,
+      text: "3. The Central Limit Theorem states that, for large n, the distribution of the sample mean:",
+      options: [
+        "Is always uniform",
+        "Is always exponential",
+        "Is approximately normal regardless of population shape",
+        "Is exactly normal only if the population is skewed"
+      ],
+      correctIndex: 2
+    },
+
+    // Chapter 7 – Point Estimation
+    {
+      chapter: 7,
+      text: "4. An estimator is unbiased if:",
+      options: [
+        "Its variance is zero",
+        "Its expected value equals the parameter it estimates",
+        "It is always equal to the sample mean",
+        "It has the smallest possible variance"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 7,
+      text: "5. Which of the following is a parameter?",
+      options: [
+        "Sample mean x̄",
+        "Sample proportion p̂",
+        "Population mean μ",
+        "Sample standard deviation s"
+      ],
+      correctIndex: 2
+    },
+    {
+      chapter: 7,
+      text: "6. A point estimate of the population mean μ is:",
+      options: [
+        "The population mean μ",
+        "The sample mean x̄",
+        "The population variance σ²",
+        "The sample size n"
+      ],
+      correctIndex: 1
+    },
+
+    // Chapter 8 – Confidence Intervals
+    {
+      chapter: 8,
+      text: "7. A 95% confidence interval for μ means:",
+      options: [
+        "95% of the population values lie in the interval",
+        "There is a 95% chance that μ is in this specific computed interval",
+        "In repeated sampling, about 95% of such intervals will contain μ",
+        "The sample mean is 95% accurate"
+      ],
+      correctIndex: 2
+    },
+    {
+      chapter: 8,
+      text: "8. When the population standard deviation σ is unknown and n is small, which distribution is used for confidence intervals for μ?",
+      options: [
+        "Standard normal (z)",
+        "t-distribution",
+        "Chi-square distribution",
+        "Uniform distribution"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 8,
+      text: "9. Increasing the confidence level from 95% to 99% (with same data) will:",
+      options: [
+        "Decrease the width of the confidence interval",
+        "Increase the width of the confidence interval",
+        "Not change the width of the confidence interval",
+        "Make the interval invalid"
+      ],
+      correctIndex: 1
+    },
+
+    // Chapter 9 – Hypothesis Testing
+    {
+      chapter: 9,
+      text: "10. The null hypothesis H₀ usually represents:",
+      options: [
+        "The claim we want to prove",
+        "No effect or status quo",
+        "The alternative model",
+        "The largest possible mean"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 9,
+      text: "11. A Type I error occurs when:",
+      options: [
+        "We fail to reject a false H₀",
+        "We reject a false H₀",
+        "We reject a true H₀",
+        "We accept a true H₀"
+      ],
+      correctIndex: 2
+    },
+    {
+      chapter: 9,
+      text: "12. The p-value is:",
+      options: [
+        "The probability that H₀ is true",
+        "The probability of observing data as extreme or more extreme, assuming H₀ is true",
+        "Always equal to α",
+        "The probability that H₁ is false"
+      ],
+      correctIndex: 1
+    },
+
+    // Chapter 10 – Two-Sample Inference
+    {
+      chapter: 10,
+      text: "13. A two-sample t-test for independent means assumes:",
+      options: [
+        "Paired data",
+        "Independent samples from each population",
+        "That both samples have the same size",
+        "That both populations are uniform"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 10,
+      text: "14. In a paired t-test, the analysis is performed on:",
+      options: [
+        "The original observations in each group separately",
+        "The differences between paired observations",
+        "The sums of paired observations",
+        "The ratios of paired observations"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 10,
+      text: "15. If the 95% CI for μ₁ − μ₂ is (−1.2, 3.5), what can we conclude at α = 0.05?",
+      options: [
+        "μ₁ − μ₂ is definitely positive",
+        "μ₁ − μ₂ is definitely negative",
+        "We have evidence that μ₁ ≠ μ₂",
+        "We do not have significant evidence that μ₁ ≠ μ₂"
+      ],
+      correctIndex: 3
+    },
+
+    // Chapter 11 – Chi-Square Tests
+    {
+      chapter: 11,
+      text: "16. A chi-square test for independence is used to:",
+      options: [
+        "Compare two means",
+        "Compare two variances",
+        "Test association between two categorical variables",
+        "Test normality of a distribution"
+      ],
+      correctIndex: 2
+    },
+    {
+      chapter: 11,
+      text: "17. A key condition for using the chi-square approximation is:",
+      options: [
+        "All observed counts must be equal",
+        "Expected cell counts should be sufficiently large (e.g., ≥ 5)",
+        "Sample size must be less than 30",
+        "Data must be normally distributed"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 11,
+      text: "18. In a chi-square goodness-of-fit test, the null hypothesis typically states that:",
+      options: [
+        "The mean is zero",
+        "The variance is one",
+        "The data follow a specified distribution",
+        "Two variables are independent"
+      ],
+      correctIndex: 2
+    },
+
+    // Chapter 12 – Simple Linear Regression
+    {
+      chapter: 12,
+      text: "19. In simple linear regression, the slope represents:",
+      options: [
+        "The predicted value of y when x = 0",
+        "The change in y for a one-unit change in x",
+        "The correlation between x and y",
+        "The variance of y"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 12,
+      text: "20. The least squares regression line is chosen to:",
+      options: [
+        "Minimize the sum of residuals",
+        "Minimize the sum of squared residuals",
+        "Maximize the correlation",
+        "Minimize the variance of x"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 12,
+      text: "21. R² in regression is:",
+      options: [
+        "The square root of the correlation",
+        "The proportion of variation in y explained by the model",
+        "Always equal to the slope",
+        "The residual standard error"
+      ],
+      correctIndex: 1
+    },
+
+    // Chapter 13 – Multiple Regression
+    {
+      chapter: 13,
+      text: "22. In multiple regression, multicollinearity refers to:",
+      options: [
+        "Nonlinear relationships between x and y",
+        "High correlation among predictor variables",
+        "High correlation between residuals",
+        "High variance of the error term"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 13,
+      text: "23. The overall F-test in multiple regression tests whether:",
+      options: [
+        "All regression coefficients are zero",
+        "The intercept is zero",
+        "The residuals are normal",
+        "The predictors are uncorrelated"
+      ],
+      correctIndex: 0
+    },
+    {
+      chapter: 13,
+      text: "24. In a multiple regression model, the coefficient of x₂ is interpreted as:",
+      options: [
+        "The effect of x₂ on y, ignoring other predictors",
+        "The effect of x₂ on y, holding other predictors constant",
+        "The correlation between x₂ and y",
+        "The variance of x₂"
+      ],
+      correctIndex: 1
+    },
+
+    // Chapter 14 – ANOVA
+    {
+      chapter: 14,
+      text: "25. In one-way ANOVA, the null hypothesis states that:",
+      options: [
+        "All group means are equal",
+        "All group variances are equal",
+        "All group medians are equal",
+        "All individual observations are equal"
+      ],
+      correctIndex: 0
+    },
+    {
+      chapter: 14,
+      text: "26. The F-statistic in ANOVA is a ratio of:",
+      options: [
+        "Within-group variance to between-group variance",
+        "Between-group variance to within-group variance",
+        "Total variance to within-group variance",
+        "Total variance to between-group variance"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 14,
+      text: "27. A significant F-test in one-way ANOVA implies:",
+      options: [
+        "All group means are equal",
+        "At least one group mean differs from the others",
+        "All variances are equal",
+        "The data are normally distributed"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 14,
+      text: "28. Which of the following is an assumption of one-way ANOVA?",
+      options: [
+        "Responses are categorical",
+        "Groups have equal sample sizes",
+        "Residuals are approximately normal with equal variances",
+        "Predictors are highly correlated"
+      ],
+      correctIndex: 2
+    },
+    {
+      chapter: 14,
+      text: "29. If ANOVA assumptions are violated (e.g., strong heteroscedasticity), one possible remedy is:",
+      options: [
+        "Ignore the issue",
+        "Use a nonparametric alternative (e.g., Kruskal–Wallis test)",
+        "Always increase α",
+        "Always decrease sample size"
+      ],
+      correctIndex: 1
+    },
+    {
+      chapter: 14,
+      text: "30. In ANOVA, “within-group variation” measures:",
+      options: [
+        "Differences between group means",
+        "Variation of observations around their group means",
+        "Variation of group means around the overall mean",
+        "Variation of x around y"
+      ],
+      correctIndex: 1
+    }
+  ];
+
+  function renderQuiz() {
+    const quizDiv = document.getElementById('quiz');
+    quizDiv.innerHTML = '';
+    questions.forEach((q, index) => {
+      const block = document.createElement('div');
+      block.className = 'question-block';
+
+      const qText = document.createElement('div');
+      qText.className = 'question-text';
+      qText.textContent = q.text;
+      block.appendChild(qText);
+
+      const optsDiv = document.createElement('div');
+      optsDiv.className = 'options';
+
+      q.options.forEach((opt, i) => {
+        const id = `q${index}_opt${i}`;
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = `q${index}`;
+        input.value = i;
+        input.id = id;
+
+        label.htmlFor = id;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(' ' + opt));
+        optsDiv.appendChild(label);
+      });
+
+      block.appendChild(optsDiv);
+
+      const resultDiv = document.createElement('div');
+      resultDiv.className = 'result';
+      resultDiv.id = `result${index}`;
+      block.appendChild(resultDiv);
+
+      quizDiv.appendChild(block);
+    });
+  }
+
+  function gradeQuiz() {
+    let correctCount = 0;
+    questions.forEach((q, index) => {
+      const selected = document.querySelector(`input[name="q${index}"]:checked`);
+      const resultDiv = document.getElementById(`result${index}`);
+      if (!selected) {
+        resultDiv.textContent = "No answer selected.";
+        resultDiv.className = 'result incorrect';
+        return;
+      }
+      const answer = parseInt(selected.value, 10);
+      if (answer === q.correctIndex) {
+        correctCount++;
+        resultDiv.textContent = "Correct!";
+        resultDiv.className = 'result correct';
+      } else {
+        resultDiv.textContent = `Incorrect. Correct answer: ${q.options[q.correctIndex]}`;
+        resultDiv.className = 'result incorrect';
+      }
+    });
+    const scoreDiv = document.getElementById('score');
+    scoreDiv.textContent = `Score: ${correctCount} / ${questions.length}`;
+  }
+
+  function resetQuiz() {
+    renderQuiz();
+    document.getElementById('score').textContent = '';
+  }
+
+  // Initial render
+  renderQuiz();
+</script>
+
+</body>
+</html>
